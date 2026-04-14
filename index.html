@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ship Your First AI App — Artefact Studio</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap');
+
+  :root {
+    --bg: #0D0D0D;
+    --surface: #161616;
+    --surface2: #1E1E1E;
+    --text: #F0EDE8;
+    --text-dim: #999;
+    --accent: #E8590C;
+    --accent-hover: #FF6B1A;
+    --green: #34D399;
+    --border: #2A2A2A;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container { max-width: 800px; margin: 0 auto; padding: 0 24px; }
+
+  /* HERO */
+  .hero {
+    padding: 100px 0 80px;
+    text-align: center;
+  }
+  .hero-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 32px;
+  }
+  .hero h1 {
+    font-size: clamp(36px, 6vw, 56px);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    letter-spacing: -1px;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero .subtitle {
+    font-size: 19px;
+    color: var(--text-dim);
+    max-width: 520px;
+    margin: 0 auto 40px;
+  }
+
+  /* CTA */
+  .cta-btn {
+    display: inline-block;
+    background: var(--accent);
+    color: white;
+    padding: 16px 40px;
+    border-radius: 8px;
+    font-size: 17px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .cta-btn:hover { background: var(--accent-hover); transform: translateY(-1px); }
+  .cta-sub { font-size: 13px; color: var(--text-dim); margin-top: 12px; }
+
+  /* SOCIAL PROOF */
+  .proof {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding: 40px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    margin: 60px 0;
+  }
+  .proof-item { text-align: center; }
+  .proof-num { font-size: 28px; font-weight: 700; color: var(--accent); }
+  .proof-label { font-size: 13px; color: var(--text-dim); margin-top: 4px; }
+
+  /* SECTIONS */
+  section { padding: 60px 0; }
+  section h2 {
+    font-size: 30px; font-weight: 700; margin-bottom: 16px;
+    letter-spacing: -0.5px;
+  }
+  section h2 span { color: var(--accent); }
+  section p.lead { font-size: 17px; color: var(--text-dim); margin-bottom: 36px; }
+
+  /* CARDS */
+  .card-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+  }
+  .card-label {
+    font-size: 12px; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 8px;
+  }
+  .card h3 { font-size: 20px; font-weight: 700; margin-bottom: 10px; }
+  .card p { font-size: 15px; color: var(--text-dim); line-height: 1.6; }
+
+  /* WHAT YOU GET */
+  .get-list { list-style: none; padding: 0; }
+  .get-list li {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    font-size: 16px;
+  }
+  .get-list .check { color: var(--green); font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+
+  /* PRICING */
+  .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  @media (max-width: 700px) { .pricing-grid { grid-template-columns: 1fr; } }
+  .price-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 32px 24px;
+    text-align: center;
+    position: relative;
+  }
+  .price-card.featured {
+    border-color: var(--accent);
+    background: var(--surface2);
+  }
+  .price-card.featured::before {
+    content: "MOST POPULAR";
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--accent);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 4px 14px;
+    border-radius: 100px;
+  }
+  .price-tier { font-size: 14px; font-weight: 600; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; }
+  .price-amount { font-size: 42px; font-weight: 700; margin-bottom: 16px; }
+  .price-amount span { font-size: 16px; color: var(--text-dim); }
+  .price-features { list-style: none; padding: 0; text-align: left; margin-bottom: 24px; }
+  .price-features li { padding: 6px 0; font-size: 14px; color: var(--text-dim); }
+  .price-features li::before { content: "✓ "; color: var(--green); font-weight: bold; }
+
+  /* FAQ */
+  .faq-item { border-bottom: 1px solid var(--border); padding: 20px 0; }
+  .faq-q { font-size: 17px; font-weight: 600; margin-bottom: 8px; }
+  .faq-a { font-size: 15px; color: var(--text-dim); }
+
+  /* FOOTER */
+  footer {
+    padding: 60px 0 40px;
+    text-align: center;
+    border-top: 1px solid var(--border);
+    margin-top: 60px;
+  }
+  footer .brand { font-size: 12px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); }
+  footer p { font-size: 13px; color: var(--text-dim); margin-top: 8px; }
+
+  /* CODE BLOCK */
+  .code-preview {
+    background: #1E1E2E;
+    border-radius: 10px;
+    padding: 24px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: #CDD6F4;
+    overflow-x: auto;
+    margin: 32px 0;
+    line-height: 1.7;
+  }
+  .code-preview .kw { color: #CBA6F7; }
+  .code-preview .st { color: #A6E3A1; }
+  .code-preview .cm { color: #6C7086; }
+  .code-preview .fn { color: #89B4FA; }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-badge">Artefact Studio</div>
+    <h1>Ship Your First<br><span>AI App</span></h1>
+    <p class="subtitle">Go from zero to a deployed AI app in a weekend. No PhD required. 3 projects, all code included, every app deploys to a live URL.</p>
+    <a href="#pricing" class="cta-btn">Get the Guide — $24</a>
+    <p class="cta-sub">PDF + Notion workspace · Instant download</p>
+  </div>
+
+  <!-- PROOF -->
+  <div class="proof">
+    <div class="proof-item">
+      <div class="proof-num">3</div>
+      <div class="proof-label">Deployed Apps</div>
+    </div>
+    <div class="proof-item">
+      <div class="proof-num">29</div>
+      <div class="proof-label">Pages</div>
+    </div>
+    <div class="proof-item">
+      <div class="proof-num">100%</div>
+      <div class="proof-label">Copy-Paste Code</div>
+    </div>
+  </div>
+
+  <!-- WHAT YOU BUILD -->
+  <section>
+    <h2>What You'll <span>Build</span></h2>
+    <p class="lead">Three real applications. Not toy examples — apps you can share, extend, and put on your portfolio.</p>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-label">Project A</div>
+        <h3>📄 Smart Document Summarizer</h3>
+        <p>Upload a PDF → get a structured summary with TLDR, key points, action items, and sentiment analysis. Deployed as a Streamlit app with a shareable URL.</p>
+      </div>
+      <div class="card">
+        <div class="card-label">Project B</div>
+        <h3>💬 Knowledge-Base Chatbot</h3>
+        <p>A chatbot that answers questions grounded in your documents. Uses RAG (retrieval-augmented generation), cites its sources, and knows when to say "I don't know."</p>
+      </div>
+      <div class="card">
+        <div class="card-label">Project C</div>
+        <h3>🔍 AI-Powered Data Extractor</h3>
+        <p>Feed it a receipt, invoice, or business card image → get structured JSON back. Validates with Pydantic, exports to CSV. This is how production extraction pipelines work.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CODE PREVIEW -->
+  <div class="code-preview">
+    <span class="cm"># Your first AI app — 12 lines of Python</span><br>
+    <span class="kw">from</span> anthropic <span class="kw">import</span> Anthropic<br>
+    <span class="kw">import</span> streamlit <span class="kw">as</span> st<br><br>
+    client = Anthropic()<br>
+    uploaded = st.file_uploader(<span class="st">"Upload a document"</span>)<br><br>
+    <span class="kw">if</span> uploaded <span class="kw">and</span> st.button(<span class="st">"Summarize"</span>):<br>
+    &nbsp;&nbsp;response = client.messages.create(<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;model=<span class="st">"claude-sonnet-4-6"</span>,<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;messages=[{<span class="st">"role"</span>: <span class="st">"user"</span>, <span class="st">"content"</span>: text}]<br>
+    &nbsp;&nbsp;)<br>
+    &nbsp;&nbsp;st.write(response.content[<span class="num">0</span>].text)
+  </div>
+
+  <!-- WHAT YOU GET -->
+  <section>
+    <h2>What's <span>Inside</span></h2>
+    <ul class="get-list">
+      <li><span class="check">✓</span> <strong>Complete guide</strong> — 29 pages covering setup, 3 projects, deployment, and cheat sheets</li>
+      <li><span class="check">✓</span> <strong>All code included</strong> — every snippet is copy-paste runnable, not pseudocode</li>
+      <li><span class="check">✓</span> <strong>3 deployed apps</strong> — each project ends with a live URL you can share</li>
+      <li><span class="check">✓</span> <strong>Prompt engineering patterns</strong> — 7 patterns that cover 90% of real-world use cases</li>
+      <li><span class="check">✓</span> <strong>API quick reference</strong> — one-page cheat sheet for the Claude API</li>
+      <li><span class="check">✓</span> <strong>Model decision matrix</strong> — which model for which task, with cost breakdowns</li>
+      <li><span class="check">✓</span> <strong>Troubleshooting guide</strong> — every common error and how to fix it</li>
+      <li><span class="check">✓</span> <strong>Notion workspace</strong> — interactive version with checkboxes, toggles, and progress tracking</li>
+    </ul>
+  </section>
+
+  <!-- WHO IS THIS FOR -->
+  <section>
+    <h2>Who This Is <span>For</span></h2>
+    <p class="lead">If you can write a Python for-loop, you can build an AI app. This guide meets you where you are.</p>
+    <div class="card-grid">
+      <div class="card">
+        <h3>Developers adding AI skills</h3>
+        <p>You write code but haven't worked with LLM APIs yet. This guide gives you production patterns, not toy demos.</p>
+      </div>
+      <div class="card">
+        <h3>Product managers who want to prototype</h3>
+        <p>You have ideas for AI features but depend on your engineering team to build them. After this guide, you'll build your own MVPs.</p>
+      </div>
+      <div class="card">
+        <h3>Founders exploring AI products</h3>
+        <p>You want to validate an AI-powered idea fast. These three projects give you templates for the most common AI app patterns.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <h2>Choose Your <span>Tier</span></h2>
+    <p class="lead">All tiers include the complete guide and lifetime updates.</p>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="price-tier">Basic</div>
+        <div class="price-amount">$14 <span>USD</span></div>
+        <ul class="price-features">
+          <li>Complete PDF guide (29 pages)</li>
+          <li>All 3 project walkthroughs</li>
+          <li>Cheat sheets & reference cards</li>
+          <li>Lifetime updates</li>
+        </ul>
+        <a href="#" class="cta-btn" style="padding:12px 28px; font-size:15px;">Get Basic</a>
+      </div>
+      <div class="price-card featured">
+        <div class="price-tier">Standard</div>
+        <div class="price-amount">$24 <span>USD</span></div>
+        <ul class="price-features">
+          <li>Everything in Basic</li>
+          <li>Notion workspace (interactive)</li>
+          <li>Progress tracking & checkboxes</li>
+          <li>Copy-paste prompt library</li>
+        </ul>
+        <a href="#" class="cta-btn" style="padding:12px 28px; font-size:15px;">Get Standard</a>
+      </div>
+      <div class="price-card">
+        <div class="price-tier">Premium</div>
+        <div class="price-amount">$34 <span>USD</span></div>
+        <ul class="price-features">
+          <li>Everything in Standard</li>
+          <li>Complete source code (GitHub)</li>
+          <li>All 3 projects ready to deploy</li>
+          <li>Sample knowledge base files</li>
+        </ul>
+        <a href="#" class="cta-btn" style="padding:12px 28px; font-size:15px;">Get Premium</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section>
+    <h2>Common <span>Questions</span></h2>
+    <div class="faq-item">
+      <div class="faq-q">Do I need AI/ML experience?</div>
+      <div class="faq-a">No. If you can write basic Python (variables, functions, for-loops), you have everything you need. The guide explains every AI concept from scratch.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">How much will the API cost me?</div>
+      <div class="faq-a">Very little. Working through all three projects costs less than $1 in API calls. A typical app processes 500 documents for about $1.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Will the apps actually be deployed and live?</div>
+      <div class="faq-a">Yes. Every project deploys to Streamlit Cloud (free tier) with a public URL. You'll have three live apps by the end of the guide.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Can I use this code in my own projects?</div>
+      <div class="faq-a">Absolutely. The code is yours to use, modify, and build on — personal or commercial. The only restriction is redistributing the guide itself.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">What if I get stuck?</div>
+      <div class="faq-a">The guide includes a troubleshooting section covering every common error. Every code block is tested and copy-paste ready.</div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section style="text-align:center; padding: 80px 0;">
+    <h2>Build something <span>real</span>.</h2>
+    <p class="lead">Stop watching tutorials. Ship three AI apps this weekend.</p>
+    <a href="#pricing" class="cta-btn">Get the Guide — $24</a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="brand">Artefact Studio</div>
+    <p>Practical guides for builders. No fluff, just code.</p>
+  </footer>
+
+</div>
+</body>
+</html>
